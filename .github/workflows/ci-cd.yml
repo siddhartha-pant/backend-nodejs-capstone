@@ -1,0 +1,41 @@
+
+name: SecondChance CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build and Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up job
+        run: echo "Starting SecondChance CI/CD"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend dependencies
+        working-directory: secondChance-backend
+        run: npm install
+
+      - name: Install sentiment dependencies
+        working-directory: sentiment
+        run: npm install
+
+      - name: Install and Run Linter
+        run: |
+          npx eslint secondChance-backend --no-error-on-unmatched-pattern
+          npx eslint sentiment --no-error-on-unmatched-pattern
+
+      - name: Complete job
+        run: echo "SecondChance CI/CD completed successfully"
